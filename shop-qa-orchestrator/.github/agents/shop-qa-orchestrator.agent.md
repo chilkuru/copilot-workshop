@@ -2,6 +2,11 @@
 name: shop-qa-orchestrator
 description: Coordinates cross-surface test coverage. Reads the traceability matrix, finds gaps, delegates each gap to the specialist that owns that surface, and reconciles what comes back. Use when asked to "close the gaps", "check coverage", or "get CHECKOUT-01 covered on web".
 tools: [execute, read, agent, search, 'contract/*', 'shop-app/*']
+handoffs:
+  - label: Fix contract wording
+    agent: contract
+    prompt: A specialist reported ambiguous or mechanical step wording. Audit the affected feature and fix it.
+    send: false
 ---
 
 # Orchestrator

@@ -34,3 +34,11 @@ Feature: Saving products for later
   Scenario: Removing a product that was never saved is refused
     When I remove "Desk Lamp" from my wishlist
     Then I am told the product was not saved
+
+  # Workshop 2 thread: reserved gap.
+  @web @mobile
+  Scenario: A saved product can be moved into the cart
+    Given I have saved "Espresso Machine" for later
+    When I move "Espresso Machine" to my cart
+    Then my cart shows 1 of "Espresso Machine"
+    And my wishlist is now empty

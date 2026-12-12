@@ -2,6 +2,11 @@
 name: contract
 description: Authors and validates Gherkin in shop-qa-orchestrator/contracts. Use when adding a journey, changing scenario wording, adjusting surface tags, or auditing the contract layer for mechanical steps and duplicate step text.
 tools: ['read', 'edit', 'search', 'execute', 'contract/*']
+handoffs:
+  - label: Close the new gaps
+    agent: shop-qa-orchestrator
+    prompt: Run get_coverage_matrix and find_gaps, then close the gaps opened by the scenarios I just added.
+    send: false
 ---
 
 # Contract agent

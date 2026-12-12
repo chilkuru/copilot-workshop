@@ -29,3 +29,11 @@ Feature: Reviewing past orders
     Given "priya@shop.in" has placed an order
     When I open my order history
     Then that order is not listed
+
+  # Workshop 2 thread: reserved gap.
+  @api @web @mobile
+  Scenario: The newest order is listed first
+    Given I have already placed an order for "Espresso Machine"
+    And I have also placed a later order for "Desk Lamp"
+    When I open my order history
+    Then my orders are listed with the later order first

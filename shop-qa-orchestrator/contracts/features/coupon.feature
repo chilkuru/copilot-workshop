@@ -38,3 +38,17 @@ Feature: Applying a discount coupon
     Given I have applied coupon "SAVE10"
     When I remove the coupon
     Then my cart has no discount
+
+  # Workshop 2 thread: reserved gap.
+  @api @web
+  Scenario: A coupon code is accepted whatever its letter case
+    When I apply coupon "save10"
+    Then my cart shows a 10 percent discount
+
+  # Workshop 2 thread: reserved gap. The app charges the pre-discount total at checkout,
+  # so a correct implementation fails here. Report it; do not edit shop-platform.
+  @api @web @mobile
+  Scenario: The discount is carried into the placed order
+    Given I have applied coupon "SAVE10"
+    When I check out with the approved card
+    Then the order total I am charged equals the discounted cart total
