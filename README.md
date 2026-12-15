@@ -116,7 +116,7 @@ Repeat for the other users in that file if you need them (`start-env.ps1` seeds 
 
 Stop with `docker compose down` (add `-v` to wipe the database).
 
-> Every credential in `docker-compose.yml` and `.vscode/mcp.json` is a **demo value for local use only**. Do not reuse them, and do not deploy this stack publicly as-is: the `test` profile exposes seed and reset endpoints guarded only by a shared token.
+> Every credential in `docker-compose.yml` and `shop-qa-orchestrator/.mcp.json` is a **demo value for local use only**. Do not reuse them, and do not deploy this stack publicly as-is: the `test` profile exposes seed and reset endpoints guarded only by a shared token.
 
 ## Install the MCP servers
 
@@ -128,7 +128,7 @@ cd ../shop-app-mcp && npm ci
 cd ../android-mcp && npm ci
 ```
 
-VS Code starts them from `shop-qa-orchestrator/.vscode/mcp.json`.
+The Copilot harness starts them from `shop-qa-orchestrator/.mcp.json` (portable `mcpServers` format, paths relative to `shop-qa-orchestrator`). Override `SHOP_API_BASE_URL`, `TEST_SUPPORT_TOKEN`, `APPIUM_URL` or `APP_PACKAGE` through environment variables.
 
 ## Run the suites
 

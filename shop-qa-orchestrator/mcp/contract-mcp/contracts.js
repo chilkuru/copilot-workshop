@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { AstBuilder, GherkinClassicTokenMatcher, Parser } from '@cucumber/gherkin';
 import { IdGenerator } from '@cucumber/messages';
 import YAML from 'yaml';
@@ -173,5 +174,5 @@ export function linkImplementation(coveragePath, entry) {
 }
 
 export function resolveRoot(rootEnv) {
-  return resolve(rootEnv ?? join(process.cwd(), '..', '..', 'contracts'));
+  return resolve(rootEnv ?? fileURLToPath(new URL('../../contracts', import.meta.url)));
 }

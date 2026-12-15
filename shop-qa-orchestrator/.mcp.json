@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "contract": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/contract-mcp/index.js"],
+      "tools": ["*"]
+    },
+    "shop-app": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/shop-app-mcp/index.js"],
+      "env": {
+        "SHOP_API_BASE_URL": "${SHOP_API_BASE_URL:-http://localhost:8081}",
+        "TEST_SUPPORT_TOKEN": "${TEST_SUPPORT_TOKEN:-local-test-token}"
+      },
+      "tools": ["*"]
+    },
+    "android": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/android-mcp/index.js"],
+      "env": {
+        "APPIUM_URL": "${APPIUM_URL:-http://127.0.0.1:4723}",
+        "APP_PACKAGE": "${APP_PACKAGE:-com.shop.mobile}"
+      },
+      "tools": ["*"]
+    }
+  }
+}

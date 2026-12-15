@@ -1,12 +1,19 @@
 ---
 name: allure-failure-triage
-description: Classify a failing Shop QA scenario as an app defect, test defect, data or environment problem, or flake, using the Allure evidence for that surface. Use when a scenario fails after implementation, when a run is red and the cause is unclear, or before deciding whether to fix a test or report the app.
+description: Classify a failing Shop QA scenario as an app defect, test defect, data or environment problem, or flake, using the Allure evidence for that surface. Use when a scenario fails after implementation, when a run is red and the cause is unclear, or before deciding whether to fix a test or report the app. Also use when asked to triage a named failing scenario.
 ---
 
 # Allure failure triage
 
 Decide where the fault lives before touching code. Never edit `shop-platform` to make a
 test pass; an app defect is reported, not fixed.
+
+## Inputs
+
+- **scenario**: scenario name and surface (api, web or mobile). If either is missing, ask.
+
+Re-run only that scenario once. If the result is a suspected app defect, continue with the
+`bug-reproduction-brief` skill and stop before any fix. Finish with the report block below.
 
 ## Evidence by surface
 

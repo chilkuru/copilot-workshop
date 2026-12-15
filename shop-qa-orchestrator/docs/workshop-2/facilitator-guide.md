@@ -31,21 +31,21 @@ correct test fails. It is the exercise for reporting a defect instead of editing
 
 | Time | Block | Participants do | Facilitator checks |
 |---|---|---|---|
-| 0-10 | Orientation | Open Customizations, find agents, skills, hooks, prompts; select the Copilot session target | Everyone sees the same tabs; note who lacks Hooks or Skills |
-| 10-30 | Prompts and handoffs | Run `/new-journey` to draft or refine a scenario, then use the contract agent's handoff to the orchestrator | New scenario passes `gherkin-lint`; `find_gaps` count changed |
-| 30-55 | Skills | Run `/triage-failure` on a seeded failure; use `allure-failure-triage`, `bug-reproduction-brief`, `gherkin-lint` | Skill shows under References or in the debug log, not just in the editor |
+| 0-10 | Orientation | Open Customizations, find agents, skills and hooks; select the Copilot session target | Everyone sees the same tabs; note who lacks Hooks or Skills |
+| 10-30 | Skills and handoffs | Ask "add a scenario for <idea>" so the `new-journey` skill runs, then use the contract agent's handoff to the orchestrator | New scenario passes `gherkin-lint`; `find_gaps` count changed |
+| 30-55 | Skills | Ask "triage this failing scenario: <name and surface>" on a seeded failure; use `allure-failure-triage`, `bug-reproduction-brief`, `gherkin-lint` | Skill shows under References or in the debug log, not just in the editor |
 | 55-60 | Break | | |
 | 60-80 | Hooks | Ask an agent to edit a file under `shop-platform`, then to add a `Thread.sleep`; read both denials in the debug log | Hook denial reason is visible; participants understand it is enforced code, not a prompt |
 | 80-100 | Agents window | Run web, mobile and API fixes as three parallel sessions; review each Changes pane | One backend per laptop, so only one session may seed `demo@shop.in` at a time (see risks) |
-| 100-112 | Session types | Compare Local and Copilot sessions on one small task; facilitator demos Continue In to another agent and a cloud session | Do not make cloud a lab step |
+| 100-112 | Session types | Run one small task in a Copilot session; facilitator shows Local only as the deprecated baseline (removal February 2027) and demos Continue In to another agent and a cloud session | Participants leave knowing Copilot is the target; do not make Local or cloud a lab step |
 | 112-120 | Wrap | Run `find_gaps`; verify one customization in three stages: listed, invoked, effective | Collect the one thing each pair would adopt |
 
 ## What was added to the repo
 
 | Area | File |
 |---|---|
-| Prompts | `.github/prompts/new-journey`, `close-gap`, `triage-failure` |
-| Skills | `.github/skills/gherkin-lint`, `allure-failure-triage`, `bug-reproduction-brief` |
+| Skills | `.github/skills/new-journey`, `close-gap`, `gherkin-lint`, `allure-failure-triage`, `bug-reproduction-brief` |
+| MCP | `.mcp.json` (portable format; replaces `.vscode/mcp.json`) |
 | Hooks | `.github/hooks/shop-guardrails.json`, `guard.cjs` |
 | Handoffs | contract and orchestrator agents |
 
@@ -65,6 +65,9 @@ reviewed in full; treat it as a reading exercise, not an install.
   before the session.
 - **Local harness is deprecated** (removal announced for February 2027). Teach the Copilot
   session target throughout.
+- **Prompt files are legacy and Local-only.** The workshop uses skills (`new-journey`,
+  `close-gap`) and agents instead, so nothing depends on a `/command` appearing. Skills
+  have no input form; each one asks for its missing input.
 
 ## Verification checklist for the facilitator
 
@@ -77,5 +80,5 @@ reviewed in full; treat it as a reading exercise, not an install.
    '{"toolName":"edit","toolArgs":{"filePath":"a.ts","newString":"await page.waitForTimeout(500)"}}' | node .github/hooks/guard.cjs
    '{"toolName":"edit","toolArgs":{"filePath":"a.ts","newString":"await expect(x).toBeVisible()"}}' | node .github/hooks/guard.cjs
    ```
-4. In a fresh Copilot session, confirm each prompt, skill and agent handoff appears.
+4. In a fresh Copilot session, confirm each skill and agent handoff appears.
 5. Time the thread end to end on one scenario; it must fit inside the block timings.
