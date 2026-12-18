@@ -57,7 +57,7 @@ It starts the Docker stack, installs the npm dependencies for the MCP servers an
 
 For mobile it expects `adb` and `appium` on your PATH. If the emulator `shop_test` does not exist, the script creates it as a Pixel device (the first run downloads about 1.5 GB), provided the Android SDK Command-line Tools are installed. Without them, create a Pixel device named `shop_test` in Android Studio's Device Manager, or pass `-Avd` with an emulator you already have.
 
-The script checks prerequisites first and lists everything that is missing, with where to get it, before starting anything. Docker, `adb`, the emulator, Appium and its `uiautomator2` driver are required (the last four unless you pass `-SkipMobile`). JDK 21, Maven and Node.js 20+ only produce a warning, because they are needed to run the suites rather than to start the stack; with `-Native` they are required.
+The script checks prerequisites first and lists everything that is missing, with where to get it, before starting anything. Docker, Node.js 20+ (it runs the Copilot hooks and the MCP servers), `adb`, the emulator, Appium and its `uiautomator2` driver are required (the last four unless you pass `-SkipMobile`). JDK 21 and Maven only produce a warning, because they are needed to run the suites rather than to start the stack; with `-Native` they are required.
 
 **What success looks like.** The first run also prints Docker's build output, which takes a few minutes. When everything is up, the last lines of the script look like this (timings and paths differ):
 

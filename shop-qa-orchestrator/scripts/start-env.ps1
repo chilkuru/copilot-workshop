@@ -124,7 +124,7 @@ function Get-MajorVersion($commandLine) {
 function Test-Prerequisites {
     $missing = New-Object System.Collections.Generic.List[string]
     $warnings = New-Object System.Collections.Generic.List[string]
-    # JDK, Maven and Node are only needed to start the stack with -Native; otherwise they are for running the suites.
+    # JDK and Maven are only needed to start the stack with -Native; otherwise they are for running the suites.
     $toolBucket = $warnings
     if ($Native) { $toolBucket = $missing }
 
@@ -144,9 +144,9 @@ function Test-Prerequisites {
         $toolBucket.Add('Maven not found (needed to run the API and mobile suites). Install it from https://maven.apache.org/download.cgi and add its bin folder to PATH.')
     }
     if (-not (Test-Command 'node')) {
-        $toolBucket.Add('Node.js 20+ not found (needed for the web suite and the MCP servers). Install it from https://nodejs.org.')
+        $missing.Add('Node.js 20+ not found (needed for the Copilot hooks, the MCP servers and the web suite). Install it from https://nodejs.org.')
     } elseif ((Get-MajorVersion 'node --version') -lt 20) {
-        $toolBucket.Add("Node.js 20 or newer is required but node reports version $(Get-MajorVersion 'node --version'). Upgrade from https://nodejs.org.")
+        $missing.Add("Node.js 20 or newer is required but node reports version $(Get-MajorVersion 'node --version'). Upgrade from https://nodejs.org.")
     }
 
     if (-not $SkipMobile) {
@@ -190,10 +190,6 @@ function Test-Prerequisites {
 
 # node_modules is gitignored, so a fresh clone has none and the MCP servers exit with ERR_MODULE_NOT_FOUND.
 function Install-NodeDependencies {
-    if (-not (Test-Command 'node')) {
-        Write-Step 'Node deps' 'skipped (node not installed)' Yellow
-        return
-    }
     $projects = @(
         'shop-qa-orchestrator\mcp\contract-mcp',
         'shop-qa-orchestrator\mcp\shop-app-mcp',

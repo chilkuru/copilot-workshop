@@ -429,7 +429,7 @@ A surface tag **declares intent to cover**. An untagged surface reports `n/a`; a
 | Android SDK + emulator | API 35 | mobile suite only |
 | Appium | 3.x + uiautomator2 | mobile suite only |
 
-`start-env.ps1` checks these first and lists everything that is missing, with where to get it. Docker, `adb`, the emulator, Appium and its `uiautomator2` driver are required (the last four unless you pass `-SkipMobile`). JDK 21, Maven and Node 20+ only produce a warning, because the Docker stack does not need them; they are needed to run the suites, and are required with `-Native`.
+`start-env.ps1` checks these first and lists everything that is missing, with where to get it. Docker, Node 20+ (it runs the Copilot hooks and the MCP servers), `adb`, the emulator, Appium and its `uiautomator2` driver are required (the last four unless you pass `-SkipMobile`). JDK 21 and Maven only produce a warning, because the Docker stack does not need them; they are needed to run the suites, and are required with `-Native`.
 
 Verify the JDK with `mvn -v` &mdash; it must report `Java version: 21`. A bare `java -version` can report a different JDK if the machine PATH shadows it; that is harmless because Maven and Gradle use `JAVA_HOME`.
 
