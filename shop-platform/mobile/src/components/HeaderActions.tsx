@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useQuery } from '@tanstack/react-query';
@@ -10,6 +10,7 @@ import type { RootStackParamList } from '../navigation';
 export function HeaderActions() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { user, logout } = useAuth();
+  const { width } = useWindowDimensions();
 
   const { data: cart } = useQuery({
     queryKey: ['cart'],
@@ -18,7 +19,12 @@ export function HeaderActions() {
   });
 
   return (
-    <View style={styles.row} testID="header-actions">
+    <ScrollView
+      horizontal
+      style={{ width: Math.max(0, Math.min(width - 200, 400)) }}
+      contentContainerStyle={styles.row}
+      showsHorizontalScrollIndicator
+      testID="header-actions">
       <TouchableOpacity onPress={() => navigation.navigate('Cart')} testID="nav-cart">
         <Text style={styles.link}>
           Cart <Text testID="cart-badge">{cart?.totalQuantity ?? 0}</Text>
@@ -58,7 +64,7 @@ export function HeaderActions() {
           <Text style={styles.link}>Log in</Text>
         </TouchableOpacity>
       )}
-    </View>
+    </ScrollView>
   );
 }
 

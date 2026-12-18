@@ -32,7 +32,10 @@ export default function App() {
           <NavigationContainer>
             <Stack.Navigator
               initialRouteName="Catalog"
-              screenOptions={{ headerRight: () => <HeaderActions /> }}>
+              screenOptions={{
+                headerBackButtonDisplayMode: 'minimal',
+                headerRight: () => <HeaderActions />,
+              }}>
               <Stack.Screen name="Catalog" component={CatalogScreen} options={{ title: 'Shop' }} />
               <Stack.Screen
                 name="ProductDetail"
