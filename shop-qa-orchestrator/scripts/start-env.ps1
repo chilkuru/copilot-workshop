@@ -15,7 +15,7 @@ param(
     [switch]$Native,
     [switch]$BuildApk,
     [switch]$ReinstallApk,
-    [string]$ApkUrl = 'https://github.com/chilkuru/shop-qa-agents-workshop/releases/download/v1/app-release.apk',
+    [string]$ApkUrl = 'https://github.com/chilkuru/copilot-workshop/releases/download/v1/app-release.apk',
     [string]$ApkSha256 = '4B78131C227E7ABA1F266684C2AA51747C975ED44D6106581F3D99C077668E83',
     [int]$TimeoutSec = 240
 )
