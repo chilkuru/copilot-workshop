@@ -16,7 +16,7 @@ param(
     [switch]$BuildApk,
     [switch]$ReinstallApk,
     [string]$ApkUrl = 'https://github.com/chilkuru/copilot-workshop/releases/download/v1/app-release.apk',
-    [string]$ApkSha256 = '4B78131C227E7ABA1F266684C2AA51747C975ED44D6106581F3D99C077668E83',
+    [string]$ApkSha256 = 'E008CD55BD3473F7F8F29CEDBF9751109FE41E2CD430D50E8A925C2D72527C9A',
     [int]$TimeoutSec = 240
 )
 
