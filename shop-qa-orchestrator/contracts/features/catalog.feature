@@ -45,3 +45,11 @@ Feature: Browsing the catalog
     When I search the catalog for "xyzzy"
     Then I see 0 products
     And I am told no products matched
+
+  # "Espresso Machine" is a Kitchen product, so the Audio category excludes it.
+  @api @web @mobile @slice
+  Scenario: A search combined with a category that excludes it finds nothing
+    Given I have searched the catalog for "espresso"
+    When I narrow those results to category "Audio"
+    Then I see 0 products
+    And I am told no products matched
