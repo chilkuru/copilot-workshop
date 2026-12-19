@@ -97,6 +97,6 @@ step definitions calling the reporter directly.
 ## Definition of done for a scenario
 
 1. Step definitions written in the correct layer.
-2. Suite run locally and green.
+2. Targeted run of the scenario locally and green (full suite only when explicitly requested).
 3. `link_implementation` called on the contract MCP.
 4. `get_coverage_matrix` shows the cell as `covered`.

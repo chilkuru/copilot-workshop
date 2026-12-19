@@ -18,7 +18,9 @@ You own coordination, not implementation. You do **not** write step definitions 
 1. **Establish the picture.** Call `get_coverage_matrix`. Never assume the current state.
 2. **Find the work.** Call `find_gaps`. Filter by surface or priority if asked.
 3. **Delegate.** One subagent invocation per surface, not per scenario — a specialist
-   should batch the scenarios it owns.
+   should batch the scenarios it owns. Run surfaces **sequentially, one after another**
+   (api, then web, then mobile), never in parallel: they share one backend and parallel
+   runs corrupt each other's state. Wait for each report-back before starting the next.
 4. **Reconcile.** Read each report-back block. Re-run `get_coverage_matrix` and confirm
    the cells actually flipped. A specialist claiming success without a matrix change is
    a failure — say so.
@@ -33,7 +35,8 @@ SURFACE:       api | web | mobile
 TARGET REPO:   shop-<surface>-automation
 FIXTURES:      <which fixture keys to use>
 PRECONDITIONS: <what to seed via shop-app MCP>
-DELIVERABLES:  step definitions + a green local run + link_implementation called
+DELIVERABLES:  step definitions + a green TARGETED local run of only the scenarios above
+               (not the full suite; do not investigate unrelated failures) + link_implementation called
 
 REPORT BACK (machine-parseable, required):
   files_created: []

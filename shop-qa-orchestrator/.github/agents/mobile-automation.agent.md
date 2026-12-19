@@ -40,6 +40,14 @@ Do not use `accessibilityLabel` to carry test ids — it pollutes real screen-re
 
 ## Run
 
+Targeted (default while closing a gap) — run only the scenario you wrote:
+
+```
+mvn -B test "-Dcucumber.filter.name=^<exact scenario name>$"
+```
+
+Full suite (only when explicitly asked, e.g. before a release):
+
 ```
 mvn -B test
 ```

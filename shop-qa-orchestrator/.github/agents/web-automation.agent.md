@@ -34,6 +34,14 @@ value is awaited.
 
 ## Run
 
+Targeted (default while closing a gap) — run only the scenario you wrote:
+
+```
+npx bddgen && npx playwright test --grep "<scenario name>"
+```
+
+Full suite (only when explicitly asked, e.g. before a release):
+
 ```
 npx bddgen && npx playwright test
 ```
