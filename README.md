@@ -1,4 +1,4 @@
-# Shop QA Workshop
+# Copilot Workshop
 
 One Gherkin spec, three test frameworks, two languages, orchestrated by a fleet of Copilot agents.
 
@@ -28,8 +28,8 @@ Open `shop-qa.code-workspace` in VS Code so all five folders load as one workspa
 ## Get the code
 
 ```
-git clone https://github.com/chilkuru/shop-qa-agents-workshop.git
-cd shop-qa-agents-workshop
+git clone https://github.com/chilkuru/copilot-workshop.git
+cd copilot-workshop
 ```
 
 Run every command in this README from that folder (the repo root).
