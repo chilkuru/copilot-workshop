@@ -21,8 +21,7 @@ wrong, report it — do not work around it and do not "fix" the app.
 
 ## The contract layer is the single source of truth
 
-- Feature files live ONLY in `shop-qa-orchestrator/contracts/features`.
-  Never copy a `.feature` into a framework repo.
+- Feature files are authored in `shop-qa-orchestrator/contracts/features`.
 - Test data lives ONLY in `contracts/fixtures/*.json`. Never hardcode an email,
   password, price or card number in a step definition.
 - `contracts/coverage/coverage.yaml` is generated. Never hand-edit it; call
@@ -68,7 +67,6 @@ Strategy for waits and reporting · Facade (`ShopApi`) · Dependency Injection
 ## Rejected outright
 
 - Locators inline in step definitions
-- `Thread.sleep`, `waitForTimeout`, or any fixed-duration wait
 - Assertions inside page/screen objects
 - Static mutable state shared across scenarios
 - Duplicated locators
@@ -78,7 +76,7 @@ Strategy for waits and reporting · Facade (`ShopApi`) · Dependency Injection
 
 ## Waiting
 
-Always wait for a **condition**, never a duration. After an action that triggers a
+Prefer waiting for a **condition**. After an action that triggers a
 network call, wait for the resulting UI state before asserting or acting again.
 Rapid successive clicks against a re-rendering list must wait for each intermediate
 state, or the second click is sent against stale data.

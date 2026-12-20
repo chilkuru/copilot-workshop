@@ -38,9 +38,26 @@ const isShell = /bash|powershell|shell|terminal/i.test(toolName);
 const isWrite = /edit|write|create|replace|patch|apply/i.test(toolName);
 const norm = (p) => p.replace(/\\/g, '/');
 
+const WAITS = [
+  /Thread\.sleep\s*\(/,
+  /waitForTimeout\s*\(/,
+  /TimeUnit\.\w+\.sleep\s*\(/,
+  /new\s+Promise\s*\(\s*\(?\s*\w+\s*\)?\s*=>\s*setTimeout\s*\(/,
+  /\bpage\.pause\s*\(/,
+  /waitForLoadState\s*\(\s*['"]networkidle['"]/,
+];
+
 // ---- Shell commands -------------------------------------------------------
 if (isShell) {
   const cmd = strings.map((s) => s.value).join('\n');
+
+  const copiesFeature = /(Copy-Item|Move-Item|New-Item|Set-Content|Add-Content|Out-File|\bcp\b|\bmv\b|\bcopy\b|\bmove\b|>>?\s*\S)/i;
+  if (/\.feature\b/i.test(cmd) && copiesFeature.test(cmd) && /shop-(web|api|mobile)-automation/i.test(cmd)) {
+    deny('Feature files live ONLY in shop-qa-orchestrator/contracts/features. Never copy a .feature into a framework repo.');
+  }
+  if (WAITS.some((re) => re.test(cmd))) {
+    deny('Fixed-duration waits are rejected. Wait for a condition (visible state, response, count) instead.');
+  }
 
   const mutates = /(Set-Content|Add-Content|Out-File|Remove-Item|Move-Item|Copy-Item|New-Item|\brm\b|\bmv\b|\bsed\s+-i|git\s+(checkout|restore|reset|clean|apply)|>>?\s*\S)/i;
   if (/shop-platform/i.test(cmd) && mutates.test(cmd)) {
@@ -71,15 +88,7 @@ if (touches(/\.feature$/i) && !touches(/(^|\/)contracts\/features\//i)) {
   deny('Feature files live ONLY in shop-qa-orchestrator/contracts/features. Never copy a .feature into a framework repo.');
 }
 
-const waits = [
-  /Thread\.sleep\s*\(/,
-  /waitForTimeout\s*\(/,
-  /TimeUnit\.\w+\.sleep\s*\(/,
-  /new\s+Promise\s*\(\s*\(?\s*\w+\s*\)?\s*=>\s*setTimeout\s*\(/,
-  /\bpage\.pause\s*\(/,
-  /waitForLoadState\s*\(\s*['"]networkidle['"]/,
-];
-if (waits.some((re) => re.test(content))) {
+if (WAITS.some((re) => re.test(content))) {
   deny('Fixed-duration waits are rejected. Wait for a condition (visible state, response, count) instead.');
 }
 
